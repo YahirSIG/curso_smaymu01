@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Día 01 - QGIS & SIGETUX</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .min-width-auto { min-width: auto !important; }
+    </style>
+</head>
+
+<body class="bg-dark text-light">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-arrow-left-short fs-4"></i>
+                <span class="ms-1">VOLVER AL INICIO</span>
+            </a>
+            <span class="font-mono text-qgis-light ms-auto d-none d-md-block" style="font-size: 0.85rem; letter-spacing: 1px;">MÓDULO 01</span>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Module -->
+    <header class="pt-5 mt-5 pb-5 border-bottom border-dark section-darker position-relative overflow-hidden">
+        <div class="container position-relative z-index-1 pt-4">
+            <div class="badge-tech mb-3 font-mono">
+                <i class="bi bi-calendar-event me-2"></i>DÍA 01 | 3 DE AGOSTO
+            </div>
+            <h1 class="display-4 fw-black mb-4">
+                Introducción a QGIS e <br>
+                <span class="text-gradient-qgis">Interoperabilidad SIGETUX</span>
+            </h1>
+            <p class="lead font-mono text-muted-light col-lg-8">
+                Conoce la interfaz de QGIS, configura proyecciones locales y aprende a conectar servicios WMS/WFS para armar tu primera cartografía oficial.
+            </p>
+        </div>
+        
+        <!-- Decorative bg -->
+        <div class="bg-shape shape-1" style="top: 0; right: 10%; width: 300px; height: 300px;"></div>
+        <div class="grid-overlay"></div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            
+            <!-- Tema 1 -->
+            <section class="mb-5 py-3 reveal">
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-8">
+                        <h2 class="fw-bold text-uppercase"><span class="text-qgis-light">1.</span> Interfaz y Proyecciones</h2>
+                        <div class="heading-line mb-4"></div>
+                        <p class="text-muted-light font-mono mb-4">Para trabajar correctamente en QGIS, es fundamental conocer sus paneles principales y configurar el Sistema de Referencia de Coordenadas (CRS).</p>
+                    </div>
+                </div>
+                
+                <div class="row g-4">
+                    <!-- Card 1 -->
+                    <div class="col-md-4">
+                        <div class="req-card p-4 h-100 rounded-2">
+                            <i class="bi bi-layout-sidebar text-qgis-yellow fs-1 mb-3 d-block"></i>
+                            <h4 class="fw-bold">Paneles Esenciales</h4>
+                            <ul class="text-muted-light font-mono small mt-3 ps-3">
+                                <li class="mb-2"><strong class="text-white">Navegador:</strong> Para buscar archivos (Shp, GeoJSON, TIF) en tu equipo.</li>
+                                <li class="mb-2"><strong class="text-white">Capas:</strong> Controla el orden y la visibilidad de los datos en el lienzo.</li>
+                                <li><strong class="text-white">Caja de Herramientas:</strong> Acceso a todos los algoritmos de procesamiento.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="col-md-4">
+                        <div class="req-card p-4 h-100 border-qgis-light rounded-2">
+                            <i class="bi bi-globe2 text-qgis-light fs-1 mb-3 d-block"></i>
+                            <h4 class="fw-bold">EPSG y Datum</h4>
+                            <p class="text-muted-light font-mono small mt-3">
+                                En Tuxtla Gutiérrez, al ubicar geográficamente el municipio, utilizamos comúnmente:<br><br>
+                                <strong class="text-qgis-yellow fs-6">EPSG: 32615</strong><br> (WGS 84 / UTM zone 15N)<br><br>
+                                <strong class="text-white">EPSG: 6372</strong><br> (MEXICO ITRF2008 / LCC)
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="col-md-4">
+                        <div class="req-card p-4 h-100 rounded-2">
+                            <i class="bi bi-gear-wide-connected text-qgis-yellow fs-1 mb-3 d-block"></i>
+                            <h4 class="fw-bold">Práctica</h4>
+                            <div class="text-muted-light font-mono small mt-3">
+                                <div class="d-flex mb-2"><i class="bi bi-1-circle text-qgis-light me-2"></i>Abre un proyecto nuevo en QGIS.</div>
+                                <div class="d-flex mb-2"><i class="bi bi-2-circle text-qgis-light me-2"></i>Ve al menú superior <em>Proyecto > Propiedades</em>.</div>
+                                <div class="d-flex mb-2"><i class="bi bi-3-circle text-qgis-light me-2"></i>En la pestaña CRS, busca <strong>32615</strong>.</div>
+                                <div class="d-flex"><i class="bi bi-4-circle text-qgis-light me-2"></i>Selecciona el resultado y haz clic en <em>Aplicar</em>.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tema 2 -->
+            <section class="mb-5 py-5 border-top border-dark reveal">
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-8">
+                        <h2 class="fw-bold text-uppercase"><span class="text-qgis-light">2.</span> Servicios Web WMS / WFS</h2>
+                        <div class="heading-line mb-4"></div>
+                        <p class="text-muted-light font-mono mb-4">Conéctate directamente a los servidores del Ayuntamiento de Tuxtla Gutiérrez para obtener cartografía siempre actualizada sin descargar archivos locales.</p>
+                    </div>
+                </div>
+                
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <div class="day-card p-4 h-100 d-flex flex-column flex-sm-row gap-3 rounded-2">
+                            <div class="day-badge border-0 bg-transparent p-0 min-width-auto text-center">
+                                <i class="bi bi-image text-qgis-light" style="font-size: 3rem;"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold text-white">Web Map Service (WMS)</h4>
+                                <p class="font-mono small text-muted-light mt-2">Entrega imágenes (mapas renderizados). Es ideal para visualización rápida como mapas base, ortofotos o información de solo lectura. No permite consultar la tabla de atributos profundamente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="day-card p-4 h-100 d-flex flex-column flex-sm-row gap-3 rounded-2">
+                            <div class="day-badge border-0 bg-transparent p-0 min-width-auto text-center">
+                                <i class="bi bi-vector-pen text-qgis-yellow" style="font-size: 3rem;"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold text-white">Web Feature Service (WFS)</h4>
+                                <p class="font-mono small text-muted-light mt-2">Entrega vectores reales (polígonos, líneas, puntos). Permite consultar atributos, realizar análisis espacial e intersecciones. Consume más recursos pero es analítico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-qgis-dark p-4 rounded-2 text-dark position-relative overflow-hidden shadow-lg">
+                    <h5 class="fw-black mb-3 text-white"><i class="bi bi-link-45deg me-2"></i>URL de Conexión SIGETUX (Ejemplo Académico)</h5>
+                    <div class="d-flex align-items-center bg-dark text-qgis-light p-3 rounded-2 mb-3">
+                        <code class="font-mono fs-6 text-break">https://sigetux.tuxtla.gob.mx/geoserver/wms</code>
+                        <button class="btn btn-sm btn-outline-secondary ms-auto border-0 text-white" title="Copiar"><i class="bi bi-clipboard"></i></button>
+                    </div>
+                    <p class="mb-0 font-mono small text-white">
+                        <strong class="text-dark"><i class="bi bi-info-circle-fill me-1"></i>Instrucciones:</strong> En el panel <em>Navegador</em> de QGIS, haz clic derecho sobre la conexión <em>WMS/WMTS</em>, selecciona <em>Conexión nueva</em>. Asigna el nombre "SIGETUX", pega la URL de arriba y haz clic en Aceptar. Despliega la nueva conexión para ver las capas disponibles.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Tema 3: Fuentes Oficiales -->
+            <section class="mb-5 py-5 border-top border-dark reveal">
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-8">
+                        <h2 class="fw-bold text-uppercase"><span class="text-qgis-light">3.</span> Fuentes Oficiales de Descarga</h2>
+                        <div class="heading-line mb-4"></div>
+                        <p class="text-muted-light font-mono mb-4">Aprende a localizar y descargar información vectorial (Shapefiles, GeoJSON) de repositorios y geoportales oficiales a nivel nacional.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- INEGI -->
+                    <div class="col-md-6">
+                        <div class="req-card p-4 h-100 rounded-2 border-qgis-light d-flex flex-column position-relative">
+                            <a href="https://www.inegi.org.mx/app/mapas/" target="_blank" class="position-absolute top-0 end-0 p-3 text-muted"><i class="bi bi-box-arrow-up-right"></i></a>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-map text-white fs-1 me-3"></i>
+                                <h4 class="fw-bold mb-0">INEGI</h4>
+                            </div>
+                            <p class="text-muted-light font-mono small">El Instituto Nacional de Estadística y Geografía es la fuente principal para:</p>
+                            <ul class="text-muted-light font-mono small mt-2 ps-3 mb-4">
+                                <li class="mb-1"><strong class="text-white">Marco Geoestadístico:</strong> Límites estatales, municipales, AGEB, manzanas.</li>
+                                <li class="mb-1"><strong class="text-white">Cartografía Topográfica:</strong> Curvas de nivel, cuerpos de agua, vías (1:50,000).</li>
+                                <li><strong class="text-white">Red Geodésica:</strong> Vértices y estaciones de referencia.</li>
+                            </ul>
+                            <a href="https://www.inegi.org.mx/app/mapas/" target="_blank" class="btn btn-sm btn-outline-qgis w-100 mt-auto">Explorar Mapas INEGI</a>
+                        </div>
+                    </div>
+                    <!-- GEOWEB -->
+                    <div class="col-md-6">
+                        <div class="req-card p-4 h-100 rounded-2 d-flex flex-column position-relative">
+                            <a href="https://www.geoweb.chiapas.gob.mx/geoweb/" target="_blank" class="position-absolute top-0 end-0 p-3 text-muted"><i class="bi bi-box-arrow-up-right"></i></a>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-globe-americas text-qgis-yellow fs-1 me-3"></i>
+                                <h4 class="fw-bold mb-0">Geoweb Chiapas</h4>
+                            </div>
+                            <p class="text-muted-light font-mono small">Plataforma oficial del Estado de Chiapas para la consulta y descarga de información geográfica estatal:</p>
+                            <ul class="text-muted-light font-mono small mt-2 ps-3 mb-4">
+                                <li class="mb-1"><strong class="text-white">Cartografía Estatal:</strong> Regionalización, localidades, vías de comunicación estatales.</li>
+                                <li class="mb-1"><strong class="text-white">Medio Ambiente:</strong> Cuencas, hidrología, áreas naturales protegidas de Chiapas.</li>
+                                <li><strong class="text-white">Zonificación:</strong> Peligros, riesgos y ordenamiento territorial.</li>
+                            </ul>
+                            <a href="https://www.geoweb.chiapas.gob.mx/geoweb/" target="_blank" class="btn btn-sm btn-outline-qgis w-100 mt-auto">Explorar Geoweb Chiapas</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tema 4 -->
+            <section class="py-5 border-top border-dark reveal">
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-8">
+                        <h2 class="fw-bold text-uppercase"><span class="text-qgis-light">4.</span> Armado Cartográfico</h2>
+                        <div class="heading-line mb-4"></div>
+                        <p class="text-muted-light font-mono mb-4">Estructuración de las capas en el panel respectivo para generar un mapa base comprensible y ordenado, combinando diferentes fuentes de datos para Medio Ambiente y Movilidad.</p>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <div class="table-responsive rounded-2 overflow-hidden shadow">
+                            <table class="table table-dark table-hover table-borderless font-mono m-0 align-middle">
+                                <thead style="background-color: var(--bg-card);">
+                                    <tr class="text-qgis-light">
+                                        <th class="py-3 px-4">Orden de Dibujo</th>
+                                        <th class="py-3">Capa Temática</th>
+                                        <th class="py-3">Fuente (SIGETUX)</th>
+                                        <th class="py-3">Simbología Sugerida</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                        <td class="px-4"><span class="badge bg-secondary">1 (Superior)</span></td>
+                                        <td><strong>Límites Prediales</strong></td>
+                                        <td><span class="badge bg-dark border border-secondary">WFS</span> <code>catastro_predios</code></td>
+                                        <td><i class="bi bi-square me-2 text-white"></i>Línea negra/blanca fina, sin relleno.</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                        <td class="px-4"><span class="badge bg-secondary">2</span></td>
+                                        <td><strong>Red Vial / Calles</strong></td>
+                                        <td><span class="badge bg-dark border border-secondary">WFS</span> <code>vialidades</code></td>
+                                        <td><i class="bi bi-dash-lg me-2 text-qgis-yellow" style="stroke-width: 2px;"></i>Línea gris o blanca gruesa.</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                        <td class="px-4"><span class="badge bg-secondary">3</span></td>
+                                        <td><strong>Uso de Suelo (PDU)</strong></td>
+                                        <td><span class="badge bg-qgis-dark border border-qgis-light">WMS</span> <code>usos_suelo_pdu</code></td>
+                                        <td><i class="bi bi-palette me-2 text-muted"></i>(Viene estilizado por defecto del servidor WMS).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4"><span class="badge bg-secondary">4 (Fondo)</span></td>
+                                        <td><strong>Mapa Base XYZ</strong></td>
+                                        <td><span class="badge bg-dark border border-secondary">XYZ</span> Google Satellite</td>
+                                        <td><i class="bi bi-image me-2 text-muted"></i>Imágenes satelitales globales.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5 pt-4">
+                    <p class="font-mono text-muted-light small mb-4">¿Terminaste de configurar tu proyecto y capas?</p>
+                    <a href="index.html#temario" class="btn btn-qgis-primary btn-lg font-mono px-5">
+                        <i class="bi bi-check-circle-fill me-2"></i> Módulo Completado
+                    </a>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-darker py-4 border-top border-dark text-center mt-auto">
+        <div class="container font-mono small text-muted">
+            <p class="mb-1"><i class="bi bi-c-circle me-1"></i> 2026 Ayuntamiento de Tuxtla Gutiérrez - ICIPLAM.</p>
+            <p class="mb-0">Capacitación QGIS & SIGETUX - Medio Ambiente y Movilidad Urbana.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>
