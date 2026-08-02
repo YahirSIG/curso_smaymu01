@@ -1,0 +1,245 @@
+/* CSS Variables - Tuxtla/ICIPLAM QGIS Theme */
+:root {
+    --qgis-light: #E59223; /* Naranja/Dorado Tuxtla */
+    --qgis-dark: #cc7d16;
+    --qgis-yellow: #FFFFFF; /* White for highlights */
+    
+    --bg-darker: #252525;
+    --bg-dark: #383838; /* Gris Carbón / Pizarra */
+    --bg-card: #424242;
+    
+    --text-main: #f8f9fa;
+    --text-muted: #dcdcdc;
+    
+    --font-heading: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Base Styles */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-heading);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+.fw-black {
+    font-weight: 900;
+}
+
+.text-qgis-light { color: var(--qgis-light) !important; }
+.text-qgis-dark { color: var(--qgis-dark) !important; }
+.text-qgis-yellow { color: var(--qgis-yellow) !important; }
+.text-muted-light { color: var(--text-muted) !important; }
+
+.bg-qgis-light { background-color: var(--qgis-light) !important; }
+.bg-qgis-dark { background-color: var(--qgis-dark) !important; }
+.bg-qgis-yellow { background-color: var(--qgis-yellow) !important; }
+.bg-dark { background-color: var(--bg-dark) !important; }
+.section-darker { background-color: var(--bg-darker); }
+
+/* Text Gradient */
+.text-gradient-qgis {
+    background: linear-gradient(90deg, var(--qgis-light), #ffb85c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+/* Custom Navigation */
+.custom-nav {
+    background-color: rgba(56, 56, 56, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.custom-nav .nav-link {
+    color: var(--text-main);
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.custom-nav .nav-link:hover {
+    color: var(--qgis-light);
+}
+
+/* Logos Wrapper */
+.logos-wrapper img {
+    height: 40px;
+    object-fit: contain;
+    background: white;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+/* Buttons */
+.btn-qgis-primary {
+    background-color: var(--qgis-light);
+    color: #000;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    border: 1px solid var(--qgis-light);
+}
+
+.btn-qgis-primary:hover {
+    background-color: transparent;
+    color: var(--qgis-light);
+    box-shadow: 0 0 15px rgba(229, 146, 35, 0.4);
+}
+
+.btn-outline-qgis {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--qgis-light);
+    border-radius: 0;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-qgis:hover {
+    background-color: var(--qgis-light);
+    color: #000;
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 100vh;
+    position: relative;
+    padding-top: 100px;
+}
+
+.badge-tech {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: rgba(229, 146, 35, 0.1);
+    color: var(--qgis-light);
+    border-left: 3px solid var(--qgis-light);
+    font-size: 0.85rem;
+}
+
+.border-left-qgis {
+    border-left: 4px solid var(--qgis-dark);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Background Abstract Shapes */
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+    opacity: 0.15;
+}
+
+.shape-1 {
+    width: 400px;
+    height: 400px;
+    background-color: var(--qgis-light);
+    top: 20%;
+    right: 5%;
+}
+
+.shape-2 {
+    width: 300px;
+    height: 300px;
+    background-color: #ffffff;
+    bottom: 10%;
+    left: -5%;
+}
+
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.z-index-1 {
+    z-index: 1;
+}
+
+/* Headings */
+.heading-line {
+    height: 3px;
+    width: 60px;
+    background-color: var(--qgis-light);
+    margin-top: 15px;
+}
+
+/* Cards */
+.req-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    border-top: 3px solid transparent;
+}
+
+.req-card:hover {
+    transform: translateY(-10px);
+    border-top-color: var(--qgis-light);
+    background-color: rgba(70, 70, 70, 0.8);
+}
+
+.icon-wrapper i {
+    font-size: 3rem;
+}
+
+/* Module Timeline Cards */
+.day-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.day-card:hover {
+    transform: translateX(10px);
+    box-shadow: -5px 5px 20px rgba(0, 0, 0, 0.5);
+    border-left: 1px solid var(--qgis-light);
+}
+
+.day-badge {
+    min-width: 150px;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.animate-fade-in {
+    animation: fadeIn 1.2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
