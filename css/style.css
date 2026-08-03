@@ -243,3 +243,66 @@ h1, h2, h3, h4, h5, h6 {
         transform: translateY(0) scale(1);
     }
 }
+
+/* Rating Stars */
+.rating-stars i {
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--bg-card);
+    -webkit-text-stroke: 1px var(--qgis-light);
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.rating-stars i.bi-star-fill {
+    color: var(--qgis-light);
+    -webkit-text-stroke: 1px var(--qgis-light);
+}
+
+.rating-stars i:hover {
+    transform: scale(1.15);
+}
+
+/* Comment Items */
+.comentario-item {
+    background-color: var(--bg-darker);
+    border-left: 3px solid var(--qgis-light);
+    padding: 0.75rem 1rem;
+}
+
+.comentario-item .comentario-stars i {
+    font-size: 0.85rem;
+    margin-right: 2px;
+}
+
+/* Done-state buttons */
+.btn-qgis-primary:disabled,
+.btn-outline-qgis:disabled {
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+/* Admin Panel */
+.admin-login-card {
+    max-width: 420px;
+}
+
+.admin-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.admin-card table {
+    margin-bottom: 0;
+}
+
+.admin-card .table-dark {
+    --bs-table-bg: var(--bg-darker);
+}
+
+.badge-dia {
+    background-color: rgba(229, 146, 35, 0.15);
+    color: var(--qgis-light);
+    border: 1px solid var(--qgis-light);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}

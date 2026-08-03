@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin | QGIS & SIGETUX</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-dark text-light">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-dark fixed-top custom-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                <img src="assets/ayuntamiento-logovertical-color.png" alt="Ayuntamiento" style="height:40px; background:white; padding:2px; border-radius:4px;">
+                <span class="ms-2">PANEL <span class="text-qgis-light">ADMIN</span> <span class="font-mono small text-muted-light">CURSO QGIS & SIGETUX</span></span>
+            </a>
+            <button id="btnLogout" class="btn btn-outline-qgis btn-sm font-mono d-none" type="button">
+                <i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión
+            </button>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section id="loginSection" class="d-flex align-items-center justify-content-center" style="min-height: 100vh; padding-top: 80px;">
+        <div class="container">
+            <div class="card bg-dark border-secondary rounded-0 admin-login-card mx-auto admin-card">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-shield-lock-fill text-qgis-light" style="font-size: 3rem;"></i>
+                        <h4 class="fw-bold mt-3 text-uppercase">Acceso <span class="text-qgis-light">Restringido</span></h4>
+                        <p class="text-muted-light font-mono small mb-0">Solo personal autorizado</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginUsuario" class="form-label font-mono small text-qgis-yellow">Usuario</label>
+                            <input type="text" class="form-control bg-transparent border-secondary text-light custom-input"
+                                id="loginUsuario" required autocomplete="username" placeholder="Usuario">
+                        </div>
+                        <div class="mb-4">
+                            <label for="loginPassword" class="form-label font-mono small text-qgis-yellow">Contraseña</label>
+                            <input type="password" class="form-control bg-transparent border-secondary text-light custom-input"
+                                id="loginPassword" required autocomplete="current-password" placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-qgis-primary w-100 font-mono fw-bold rounded-0 btn-lg">
+                            <i class="bi bi-box-arrow-in-right me-2"></i> INGRESAR
+                        </button>
+                        <div id="loginStatus" class="alert alert-danger d-none rounded-0 border-0 font-mono small mt-3 mb-0">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i> Credenciales inválidas.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="panelSection" class="d-none py-5" style="padding-top: 100px;">
+        <div class="container py-4">
+            <div class="row mb-4 reveal active">
+                <div class="col-lg-6">
+                    <h2 class="display-6 fw-bold text-uppercase">Reporte por <span class="text-qgis-light">Día</span></h2>
+                    <div class="heading-line"></div>
+                    <p class="text-muted-light font-mono small mt-2" id="panelPeriodo">3 al 5 de Agosto de 2026</p>
+                </div>
+            </div>
+
+            <div id="alertFueraRango" class="alert alert-warning rounded-0 border-0 font-mono small d-none mb-4">
+                <i class="bi bi-info-circle-fill me-2"></i><span id="fueraRangoTexto"></span>
+            </div>
+
+            <div class="row mb-4 g-3" id="resumenCards"></div>
+
+            <div class="admin-card p-3 p-md-4">
+                <ul class="nav nav-tabs border-dark" id="diasTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active font-mono text-qgis-light border-dark" id="dia1-tab" data-bs-toggle="tab"
+                            data-bs-target="#dia1" type="button" role="tab" aria-controls="dia1" aria-selected="true">
+                            Día 1 <span class="badge-dia ms-1 px-2 py-1">3 Ago</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link font-mono text-qgis-light border-dark" id="dia2-tab" data-bs-toggle="tab"
+                            data-bs-target="#dia2" type="button" role="tab" aria-controls="dia2" aria-selected="false">
+                            Día 2 <span class="badge-dia ms-1 px-2 py-1">4 Ago</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link font-mono text-qgis-light border-dark" id="dia3-tab" data-bs-toggle="tab"
+                            data-bs-target="#dia3" type="button" role="tab" aria-controls="dia3" aria-selected="false">
+                            Día 3 <span class="badge-dia ms-1 px-2 py-1">5 Ago</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content pt-4" id="diasTabContent">
+                    <div class="tab-pane fade show active" id="dia1" role="tabpanel" aria-labelledby="dia1-tab">
+                        <h5 class="font-mono text-qgis-yellow text-uppercase small mb-3"><i class="bi bi-person-check-fill me-2"></i>Asistencias del Día 1</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-striped table-hover align-middle">
+                                <thead><tr><th>#</th><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Profesión</th><th>Hora</th></tr></thead>
+                                <tbody id="asistenciasDia1"></tbody>
+                            </table>
+                        </div>
+                        <h5 class="font-mono text-qgis-yellow text-uppercase small mt-4 mb-3"><i class="bi bi-star-fill me-2"></i>Comentarios del Día 1</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-striped table-hover align-middle">
+                                <thead><tr><th>#</th><th>Comentario</th><th>Rating</th><th>Fecha</th><th></th></tr></thead>
+                                <tbody id="comentariosDia1"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="dia2" role="tabpanel" aria-labelledby="dia2-tab">
+                        <h5 class="font-mono text-qgis-yellow text-uppercase small mb-3"><i class="bi bi-person-check-fill me-2"></i>Asistencias del Día 2</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-striped table-hover align-middle">
+                                <thead><tr><th>#</th><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Profesión</th><th>Hora</th></tr></thead>
+                                <tbody id="asistenciasDia2"></tbody>
+                            </table>
+                        </div>
+                        <h5 class="font-mono text-qgis-yellow text-uppercase small mt-4 mb-3"><i class="bi bi-star-fill me-2"></i>Comentarios del Día 2</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-striped table-hover align-middle">
+                                <thead><tr><th>#</th><th>Comentario</th><th>Rating</th><th>Fecha</th><th></th></tr></thead>
+                                <tbody id="comentariosDia2"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="dia3" role="tabpanel" aria-labelledby="dia3-tab">
+                        <h5 class="font-mono text-qgis-yellow text-uppercase small mb-3"><i class="bi bi-person-check-fill me-2"></i>Asistencias del Día 3</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-striped table-hover align-middle">
+                                <thead><tr><th>#</th><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Profesión</th><th>Hora</th></tr></thead>
+                                <tbody id="asistenciasDia3"></tbody>
+                            </table>
+                        </div>
+                        <h5 class="font-mono text-qgis-yellow text-uppercase small mt-4 mb-3"><i class="bi bi-star-fill me-2"></i>Comentarios del Día 3</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-striped table-hover align-middle">
+                                <thead><tr><th>#</th><th>Comentario</th><th>Rating</th><th>Fecha</th><th></th></tr></thead>
+                                <tbody id="comentariosDia3"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker py-4 border-top border-dark text-center">
+        <div class="container font-mono small text-muted">
+            <p class="mb-0"><i class="bi bi-c-circle me-1"></i> 2026 Ayuntamiento de Tuxtla Gutiérrez - ICIPLAM. Uso interno.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Admin JS -->
+    <script type="module" src="js/admin/main.js"></script>
+</body>
+</html>
