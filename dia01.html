@@ -59,6 +59,180 @@
 
     <main class="py-5">
         <div class="container">
+
+            <!-- Introducción: Presentación SIG -->
+            <section class="mb-5 py-3 reveal">
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-8">
+                        <h2 class="fw-bold text-uppercase"><span class="text-qgis-light">0.</span> Inteligencia Geoespacial</h2>
+                        <div class="heading-line mb-4"></div>
+                        <p class="text-muted-light font-mono mb-4">Un recorrido interactivo por los fundamentos de los Sistemas de Información Geográfica.</p>
+                    </div>
+                </div>
+
+                <!-- Slide 1: Qué es -->
+                <div class="row g-4 justify-content-center mb-5 pb-5">
+                    <div class="col-12 text-center mb-3">
+                        <h3 class="fw-bold text-qgis-yellow mb-4">La Fórmula del SIG</h3>
+                    </div>
+                    
+                    <div class="col-md-3 text-center">
+                        <div class="req-card p-4 h-100 rounded-2 border-qgis-light">
+                            <i class="bi bi-database text-qgis-yellow" style="font-size: 3rem;"></i>
+                            <h5 class="fw-bold mt-3">Base de Datos</h5>
+                            <p class="text-muted-light font-mono small">Atributos, tablas y números (El "Qué").</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-1 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-plus-lg text-qgis-light fs-1"></i>
+                    </div>
+                    
+                    <div class="col-md-3 text-center">
+                        <div class="req-card p-4 h-100 rounded-2 border-qgis-light">
+                            <i class="bi bi-globe-americas text-qgis-yellow" style="font-size: 3rem;"></i>
+                            <h5 class="fw-bold mt-3">Geografía</h5>
+                            <p class="text-muted-light font-mono small">Coordenadas, ubicación y geometría (El "Dónde").</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-1 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-pause text-qgis-light fs-1" style="transform: rotate(90deg);"></i>
+                    </div>
+                    
+                    <div class="col-md-3 text-center">
+                        <div class="req-card p-4 h-100 rounded-2 bg-qgis-dark text-white border-0 shadow-lg">
+                            <i class="bi bi-pc-display" style="font-size: 3rem;"></i>
+                            <h5 class="fw-bold mt-3">SIG</h5>
+                            <p class="font-mono small">Captura, almacena, analiza y muestra información georreferenciada.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: Mapa como interfaz -->
+            <section class="mb-5 py-5 reveal border-top border-dark text-center">
+                <div class="container px-lg-5">
+                    <i class="bi bi-map-fill text-qgis-yellow display-1 mb-4"></i>
+                    <h3 class="fw-bold">El Mapa como Interfaz</h3>
+                    <p class="lead font-mono text-muted-light mt-3">Un mapa ya no es solo un dibujo estático. Es una ventana interactiva, dinámica y conectada a bases de datos infinitas del mundo real.</p>
+                </div>
+            </section>
+
+            <!-- Slide 3: 5 Pilares -->
+            <section class="mb-5 py-5 reveal border-top border-dark text-center">
+                <h3 class="fw-bold mb-5">Los 5 Pilares del Ecosistema</h3>
+                <div class="row w-100 g-4 font-mono small justify-content-center align-items-end">
+                    <div class="col-md-2 col-6"><i class="bi bi-cpu text-qgis-light fs-1 d-block mb-2"></i>Hardware</div>
+                    <div class="col-md-2 col-6"><i class="bi bi-window text-qgis-light fs-1 d-block mb-2"></i>Software</div>
+                    <div class="col-md-4 col-12 req-card border-qgis-light p-4 rounded-2 bg-dark">
+                        <i class="bi bi-table text-qgis-yellow fs-1 d-block mb-2"></i><strong class="text-white fs-5">Datos</strong>
+                        <p class="mt-2 text-muted-light">La materia prima</p>
+                    </div>
+                    <div class="col-md-2 col-6"><i class="bi bi-people text-qgis-light fs-1 d-block mb-2"></i>Equipo Humano</div>
+                    <div class="col-md-2 col-6"><i class="bi bi-diagram-3 text-qgis-light fs-1 d-block mb-2"></i>Procesos</div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Capas -->
+            <section class="mb-5 py-5 reveal border-top border-dark text-center bg-darker rounded-3 shadow-lg">
+                <div class="container px-lg-5">
+                    <h3 class="fw-bold text-qgis-yellow mb-4">El Secreto: Capas Temáticas</h3>
+                    <i class="bi bi-layers display-1 text-white mb-4"></i>
+                    <p class="lead font-mono text-muted-light mt-3">Una simple coordenada (X, Y) atraviesa múltiples dimensiones, revelando su altitud, tipo de suelo y vegetación simultáneamente.</p>
+                </div>
+            </section>
+
+            <!-- Slide 5: Anatomía -->
+            <section class="mb-5 py-5 reveal border-top border-dark text-center">
+                <h3 class="fw-bold mb-5">Anatomía del Dato Geográfico</h3>
+                <div class="row w-100 g-4">
+                    <div class="col-md-4"><i class="bi bi-crosshair text-qgis-light display-5 d-block mb-3"></i><strong class="font-mono fs-5">Posición</strong><br><span class="text-muted-light small">Geometría (Dónde está)</span></div>
+                    <div class="col-md-4"><i class="bi bi-tags text-qgis-yellow display-5 d-block mb-3"></i><strong class="font-mono fs-5 text-white">Atributos</strong><br><span class="text-muted-light small">Semántica (Qué es)</span></div>
+                    <div class="col-md-4"><i class="bi bi-bounding-box-circles text-qgis-light display-5 d-block mb-3"></i><strong class="font-mono fs-5">Topología</strong><br><span class="text-muted-light small">Relaciones (Adyacencias)</span></div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Raster vs Vectorial -->
+            <section class="mb-5 py-5 reveal border-top border-dark text-center">
+                <h3 class="fw-bold mb-5">Raster vs. Vectorial</h3>
+                <div class="row w-100 g-4 align-items-center">
+                    <div class="col-md-6 border-end border-secondary pb-4 pb-md-0">
+                        <i class="bi bi-vector-pen text-qgis-light display-3 mb-3 d-block"></i>
+                        <h4 class="font-mono fw-bold">Vectorial</h4>
+                        <p class="small text-muted-light">Geometría precisa (Puntos, Líneas, Polígonos). Calles o parcelas.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <i class="bi bi-grid-3x3 text-qgis-yellow display-3 mb-3 d-block"></i>
+                        <h4 class="font-mono fw-bold text-white">Raster</h4>
+                        <p class="small text-muted-light">Cuadrícula de Píxeles. Imágenes satelitales o modelos de elevación.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Capturando Realidad -->
+            <section class="mb-5 py-5 reveal border-top border-dark text-center">
+                <h3 class="fw-bold text-qgis-yellow mb-5">De la Tierra a la Pantalla</h3>
+                <div class="d-flex align-items-center gap-3 justify-content-center flex-wrap w-100">
+                    <div class="req-card p-4 rounded-2"><i class="bi bi-satellite text-white fs-1 mb-2 d-block"></i><span class="font-mono small">Teledetección</span></div>
+                    <div class="req-card p-4 rounded-2"><i class="bi bi-compass text-white fs-1 mb-2 d-block"></i><span class="font-mono small">Trabajo de Campo</span></div>
+                    <div class="req-card p-4 rounded-2"><i class="bi bi-scanner text-white fs-1 mb-2 d-block"></i><span class="font-mono small">Digitalización</span></div>
+                    
+                    <div class="d-none d-md-flex align-items-center mx-4 flex-column">
+                        <i class="bi bi-arrow-right display-5 text-qgis-light"></i>
+                        <span class="font-mono small mt-2 text-muted">Unificación de Coordenadas</span>
+                    </div>
+
+                    <div class="req-card border-qgis-light p-4 rounded-2 bg-qgis-dark mt-4 mt-md-0">
+                        <i class="bi bi-hdd-network text-white fs-1 mb-2 d-block"></i>
+                        <span class="font-mono fs-5 fw-bold text-white d-block">Geodatabase</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8: Análisis Espacial -->
+            <section class="mb-5 py-5 reveal border-top border-dark text-center">
+                <h3 class="fw-bold mb-5">El Poder del Análisis Espacial</h3>
+                <div class="row w-100 g-4 font-mono">
+                    <div class="col-md-4"><i class="bi bi-search text-qgis-light display-5 d-block mb-3"></i><strong class="fs-4">Consultas</strong><br><span class="small text-muted-light mt-2 d-block">¿Dónde se cumple una condición?</span></div>
+                    <div class="col-md-4"><i class="bi bi-bullseye text-qgis-yellow display-5 d-block mb-3"></i><strong class="text-white fs-4">Proximidad</strong><br><span class="small text-muted-light mt-2 d-block">Zonas de influencia (Buffers)</span></div>
+                    <div class="col-md-4"><i class="bi bi-intersect text-qgis-light display-5 d-block mb-3"></i><strong class="fs-4">Superposición</strong><br><span class="small text-muted-light mt-2 d-block">Cruzando variables espaciales</span></div>
+                </div>
+            </section>
+
+            <!-- Slides 9, 10, 11: Aplicaciones -->
+            <section class="mb-5 py-5 reveal border-top border-dark text-center">
+                <h3 class="fw-bold text-qgis-light mb-5 text-uppercase">Casos de Aplicación</h3>
+                
+                <div class="row g-4 justify-content-center text-start">
+                    <!-- Slide 9: Planificación -->
+                    <div class="col-md-4">
+                        <div class="req-card p-4 h-100 rounded-2 text-center">
+                            <i class="bi bi-building-check text-qgis-yellow display-4 mb-3 d-block"></i>
+                            <h5 class="fw-bold">Planificación Óptima</h5>
+                            <p class="font-mono text-muted-light small mt-3">Cálculo matemático del lugar perfecto para construir infraestructuras, minimizando el impacto ambiental.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 10: Redes -->
+                    <div class="col-md-4">
+                        <div class="req-card p-4 h-100 rounded-2 text-center border-qgis-light">
+                            <i class="bi bi-sign-turn-right text-white display-4 mb-3 d-block"></i>
+                            <h5 class="fw-bold">Redes y Rutas</h5>
+                            <p class="font-mono text-muted-light small mt-3">Fundamental para logística y emergencias. Evalúa la vía más rápida según tráfico y topología.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 11: Desastres -->
+                    <div class="col-md-4">
+                        <div class="req-card p-4 h-100 rounded-2 text-center bg-dark">
+                            <i class="bi bi-fire text-danger display-4 mb-3 d-block"></i>
+                            <h5 class="fw-bold">Gestión de Desastres</h5>
+                            <p class="font-mono text-muted-light small mt-3">Cruce de datos de sensores para trazar zonas de evacuación y predecir propagación en tiempo real.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
             
             <!-- Tema 1 -->
             <section class="mb-5 py-3 reveal">
