@@ -285,6 +285,80 @@
                 </div>
             </section>
 
+            <!-- Tema 1.1: EPSG Simplified -->
+            <section class="mb-5 py-5 border-top border-dark reveal">
+                <div class="row align-items-center mb-5">
+                    <div class="col-md-8">
+                        <h2 class="fw-bold text-uppercase"><span class="text-qgis-light">1.1</span> Entendiendo los Códigos EPSG <span class="text-lowercase text-muted">(Sin dolor)</span></h2>
+                        <div class="heading-line mb-4"></div>
+                        <p class="text-muted-light font-mono mb-4">Una guía visual "del globo al plano". Conoce por qué los mapas se deforman, la diferencia entre grados y metros, y descubre la "hoja de trucos" para no perder tus datos en el mar.</p>
+                    </div>
+                </div>
+
+                <!-- Globo vs Plano -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <div class="req-card p-4 h-100 rounded-2 border-qgis-light text-center">
+                            <i class="bi bi-globe-americas text-qgis-light display-4 mb-3 d-block"></i>
+                            <h4 class="fw-bold">Familia 1: El Globo (Geográficas)</h4>
+                            <p class="font-mono small text-muted-light mt-3">La naturaleza de la Tierra es curva. Usamos <strong>Grados, Minutos y Segundos</strong>. Responde a la pregunta <em>"¿Dónde estoy?"</em>. Es ideal para ubicar, pero difícil para medir distancias reales en metros.</p>
+                            <div class="mt-4 p-3 bg-dark rounded-2 text-start">
+                                <strong class="text-white d-block mb-1"><i class="bi bi-star-fill text-qgis-yellow me-2"></i>El Universal: EPSG 4326 (WGS84)</strong>
+                                <span class="text-muted-light small font-mono">Tatúate este número. Es el sistema del GPS, el que usa tu celular y el estándar mundial.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="req-card p-4 h-100 rounded-2 border-qgis-light text-center">
+                            <i class="bi bi-rulers text-qgis-yellow display-4 mb-3 d-block"></i>
+                            <h4 class="fw-bold">Familia 2: El Plano (Proyectadas)</h4>
+                            <p class="font-mono small text-muted-light mt-3">Traducimos el globo a un plano 2D usando matemáticas (Proyecciones). Usamos <strong>Metros (X, Y)</strong>. Responde a la pregunta <em>"¿Cuánto mide?"</em>. Es indispensable para calcular áreas y distancias reales.</p>
+                            <div class="mt-4 p-3 bg-dark rounded-2 text-start">
+                                <strong class="text-white d-block mb-1"><i class="bi bi-layers-half text-qgis-light me-2"></i>El Mundo por Zonas (UTM)</strong>
+                                <span class="text-muted-light small font-mono">Divide la Tierra en 60 zonas pequeñas (como gajos de naranja) para medir en metros sin deformar todo el planeta.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- La Verdad Incomoda y DNI -->
+                <div class="row g-4 mb-5 align-items-center">
+                    <div class="col-md-4 text-center">
+                        <i class="bi bi-exclamation-triangle text-danger display-1 mb-3"></i>
+                        <h4 class="fw-bold">La Verdad Incómoda</h4>
+                        <p class="font-mono small text-muted-light">Al forzar la realidad 3D en un mapa 2D, algo siempre se rompe, se estira o se deforma. Si usamos "moldes" distintos (Datum), los mapas no coinciden. <strong>Un código incorrecto desplaza tu mapa al mar o a otra ciudad.</strong></p>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="bg-qgis-dark p-4 rounded-3 shadow-lg border border-secondary">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-upc-scan text-white fs-2 me-3"></i>
+                                <h4 class="fw-bold text-white mb-0">EPSG: El "DNI" del Mapa</h4>
+                            </div>
+                            <p class="font-mono small text-white-50 mb-4">Es el estándar mundial (European Petroleum Survey Group). Un código único que le dice al software exactamente qué modelo matemático usar para tu mapa. <strong>¡Que nada te detenga! El código EPSG es solo la llave para que tus mapas hablen el mismo idioma.</strong></p>
+                            
+                            <h5 class="fw-bold text-qgis-yellow mb-3"><i class="bi bi-pin-angle-fill me-2"></i>La Hoja de Trucos (Cheat Sheet)</h5>
+                            <div class="row g-3 font-mono small">
+                                <div class="col-md-6">
+                                    <div class="p-2 bg-dark rounded border border-secondary d-flex align-items-center">
+                                        <span class="badge bg-secondary me-2">4326</span> GPS / Mundial (Grados)
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 bg-dark rounded border border-secondary d-flex align-items-center">
+                                        <span class="badge bg-secondary me-2">3857</span> Google Maps / Web (Metros)
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="p-2 bg-dark rounded border border-secondary">
+                                        <span class="text-qgis-light fw-bold">Fórmula UTM Norte:</span> 326 + Número de Zona (Ej. Zona 15N = <strong>32615</strong>)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Tema 2 -->
             <section class="mb-5 py-5 border-top border-dark reveal">
                 <div class="row align-items-center mb-4">
